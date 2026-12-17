@@ -57,7 +57,12 @@ MAX_CHARS = 180
 
 
 def validate_entry(entry: str) -> None:
-    """Raise ValueError unless the entry fits the bounty format."""
+    """Raise ValueError unless the entry fits the bounty format.
+
+    The word cap is checked on whitespace-split tokens, which counts
+    the em dash as a token of its own -- stricter than the bounty's
+    own count, so a pass here passes there too.
+    """
     if not entry.strip():
         raise ValueError("entry must not be empty")
     if "\n" in entry or "\r" in entry:
